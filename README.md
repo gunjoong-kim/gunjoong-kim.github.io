@@ -1,6 +1,6 @@
 # Gunjoong Kim
 
-[Personal website](https://gunjoong-kim.github.io/) built with Jekyll and [Academic Pages](https://github.com/academicpages/academicpages.github.io).
+[Personal website](https://gunjoong-kim.page/) built with Jekyll and [Academic Pages](https://github.com/academicpages/academicpages.github.io).
 
 Run `bundle install` and `bundle exec jekyll serve` to preview locally.
 Run `JEKYLL_ENV=production bundle exec jekyll build` to check the generated files in `_site/`.
