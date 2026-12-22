@@ -1,0 +1,7 @@
+---
+layout: null
+sitemap: false
+---
+{{ '/' | absolute_url }}
+{% for link in site.data.navigation.main %}{{ link.url | absolute_url }}
+{% endfor -%}

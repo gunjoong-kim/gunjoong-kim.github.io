@@ -2,7 +2,7 @@
 layout: archive
 title: "Publications"
 permalink: /publications/
-author_profile: true
+description: "Conference papers and journal articles by Gunjoong Kim on mobile systems, on-device AI, and immersive computing."
 ---
 
 {% include base_path %}
@@ -19,5 +19,7 @@ author_profile: true
     <h2>{{ current_year }}</h2>
     <hr />
   {% endif %}
-  {% include archive-single.html %}
+  <div class="list__item">
+    <article class="archive__item">{% include publication.html paper=post %}</article>
+  </div>
 {% endfor %}

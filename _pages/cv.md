@@ -2,7 +2,7 @@
 layout: archive
 title: "CV"
 permalink: /cv/
-author_profile: true
+description: "Education, research experience, publications, and projects of Gunjoong Kim at Yonsei University."
 redirect_from:
   - /resume
 ---
@@ -30,7 +30,7 @@ Publications
 ======
 <ul class="cv-pub-list">
   {% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
+    <li class="cv-pub-item">{% include publication.html paper=post %}</li>
   {% endfor %}
 </ul>
 

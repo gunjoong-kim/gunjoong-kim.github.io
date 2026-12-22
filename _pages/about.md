@@ -1,6 +1,7 @@
 ---
 permalink: /
-title: "About"
+title: "Gunjoong Kim"
+seo_title: "Gunjoong Kim | Ph.D. Student at Yonsei University"
 author_profile: true
 redirect_from: 
   - /about/

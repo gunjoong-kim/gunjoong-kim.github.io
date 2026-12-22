@@ -1,0 +1,28 @@
+{% assign paper = include.paper %}
+{% assign doi = paper.doi | strip | downcase %}
+<div class="pub-item">
+  {% unless page.collection == 'publications' %}
+    <p class="pub-title">
+      {% if paper.pub_type %}
+        <span class="pub-type pub-type--{{ paper.pub_type | downcase }}">{{ paper.pub_type }}</span>
+      {% endif %}
+      {{ paper.title | escape_once }}
+      {% if paper.award %}<span class="pub-award">🏆 <b><i>{{ paper.award }}</i></b></span>{% endif %}
+    </p>
+  {% endunless %}
+  <p class="pub-authors">{{ paper.authors }}</p>
+  <p class="pub-venue"><i>{{ paper.venue }}</i>, {{ paper.date | date: "%Y" }}</p>
+  <p class="pub-links">
+    {% if doi == "to appear" %}
+      [To appear]
+    {% elsif doi != "" %}
+      [<a href="{{ paper.doi | strip | escape }}" target="_blank" rel="noopener">Paper</a>]
+    {% endif %}
+    {% if paper.paperurl %}[<a href="{{ paper.paperurl }}">PDF</a>]{% endif %}
+    {% if paper.videourl %}[<a href="{{ paper.videourl }}">Video</a>]{% endif %}
+    {% if paper.slidesurl %}[<a href="{{ paper.slidesurl }}">Slides</a>]{% endif %}
+  </p>
+  <div class="pub-tags">
+    {% for tag in paper.tags %}<span class="pub-tag">{{ tag }}</span> {% endfor %}
+  </div>
+</div>
