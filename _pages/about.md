@@ -15,7 +15,7 @@ I build mobile systems that bring context-aware intelligence and immersive exper
 
 ## News
 
-- **[Nov. 2026]** Our work *Marionette* has been accepted to **ACM/IEEE SenSys 2027**
+- **[Nov. 2026]** Our paper *Marionette* has been accepted to **ACM/IEEE SenSys 2027**
 - **[Apr. 2026]** Our work *Vega* has been featured as a Research Highlight in a **ACM GetMobile**.
 - **[Feb. 2026]** Our paper *viNPU: Optimizing Vision Transformer Inference on Mobile NPUs* has been accepted to **EuroSys 2026**.
 - **[Jan. 2026]** Our work *ARIA* has been featured as a Research Highlight in a **ACM GetMobile**.

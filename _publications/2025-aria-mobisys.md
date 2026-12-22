@@ -13,4 +13,5 @@ tags:
   - Mobile Systems
   - On-device AI
   - Heterogeneous Processor
+  - AR/XR/VR
 ---

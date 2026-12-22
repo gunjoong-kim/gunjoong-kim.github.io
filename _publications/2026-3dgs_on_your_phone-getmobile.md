@@ -13,4 +13,5 @@ tags:
   - Immersive Computing
   - 3D Gaussian Splatting
   - Volumetric Video Streaming
+  - Heterogeneous Processors
 ---
