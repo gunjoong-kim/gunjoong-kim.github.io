@@ -4,3 +4,6 @@ main:
 
   - title: "CV"
     url: /cv/
+
+  - title: "Log"
+    url: /log/

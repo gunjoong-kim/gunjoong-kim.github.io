@@ -1,0 +1,63 @@
+---
+layout: archive
+title: Log
+permalink: /log/
+description: "Gunjoong Kim’s research log, including publications, conferences, and travel."
+---
+{% assign published = site.publications | where_exp: "paper", "paper.doi contains 'https://'" %}
+{% assign entries = published | concat: site.data.log | sort: 'date' | reverse %}
+{% assign years = entries | group_by_exp: 'entry', 'entry.date | date: "%Y"' %}
+{% for year in years %}
+  <section class="log-year" aria-labelledby="log-{{ year.name }}">
+    <h2 id="log-{{ year.name }}">{{ year.name }}</h2>
+    <ol>
+      {% for entry in year.items %}
+        <li>
+          <div class="log-date">
+            {% if entry.month_only %}
+              <time datetime="{{ entry.date | date: '%Y-%m' }}">{{ entry.date | date: '%b' }}</time>
+            {% else %}
+              <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%b %-d' }}</time>
+            {%- endif -%}
+            {%- if entry.end_date -%}
+              {%- assign start_month = entry.date | date: '%m' %}
+              {%- assign end_month = entry.end_date | date: '%m' %}
+              {%- assign end_format = '%b %-d' %}
+              {%- if start_month == end_month %}{% assign end_format = '%-d' %}{% endif -%}
+              –<time datetime="{{ entry.end_date | date: '%Y-%m-%d' }}">{{ entry.end_date | date: end_format }}</time>
+            {%- endif %}
+          </div>
+          <div class="log-body">
+            {% if entry.event %}
+              I attended <a href="{{ entry.url | escape }}">{{ entry.event }}</a> in {{ entry.city }}.
+            {% elsif entry.collection == 'publications' %}
+              {% assign name = entry.title | split: ':' | first %}
+              <a href="{{ entry.url | relative_url }}" title="{{ entry.title | escape }}">{{ name }}</a> was published online in {% if entry.conference %}the proceedings of {{ entry.conference }} {{ year.name }}{% else %}<i>{{ entry.venue }}</i>{% endif %}.
+            {% else %}
+              {{ entry.note | markdownify }}
+            {% endif %}
+            {% if entry.story or entry.photos.size > 0 %}
+              <details>
+                <summary>{% if entry.story %}Read more{% elsif entry.photos.size == 1 %}View photo{% else %}View photos{% endif %}</summary>
+                {% if entry.story %}{{ entry.story | markdownify }}{% endif %}
+                {% if entry.photos.size > 0 %}
+                  <div class="log-photos">
+                    {% for photo in entry.photos %}
+                      {% assign src = photo.file | prepend: '/images/log/' | relative_url %}
+                      <figure>
+                        <a href="{{ src | escape }}" class="log-photo">
+                          <img src="{{ src | escape }}" loading="lazy" alt="{{ photo.alt | escape }}">
+                        </a>
+                        {% if photo.caption %}<figcaption>{{ photo.caption | escape }}</figcaption>{% endif %}
+                      </figure>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </details>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+{% endfor %}

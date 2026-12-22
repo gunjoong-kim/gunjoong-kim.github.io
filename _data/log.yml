@@ -1,0 +1,40 @@
+# For month-only entries the first day is a sorting key, not a displayed date.
+- date: 2026-09-29 00:00:00 +0000
+  end_date: 2026-10-02
+  event: SOSP 2026
+  city: Prague, Czechia
+  url: https://sigops.org/s/conferences/sosp/2026/
+
+- date: 2026-09-01 00:00:00 +0000
+  month_only: true
+  note: "I started my Ph.D. in Computer Science and Engineering at Yonsei University."
+
+- date: 2026-04-27 00:00:00 +0000
+  end_date: 2026-04-30
+  event: EuroSys 2026
+  city: Edinburgh, Scotland
+  url: https://2026.eurosys.org/schedule.html
+  photos:
+    - file: 2026-eurosys/arthurs-seat.webp
+      alt: "Waving on a grassy hillside with Edinburgh in the background."
+      caption: "Overlooking Edinburgh from Arthur’s Seat during EuroSys 2026."
+
+- date: 2026-02-01 00:00:00 +0000
+  month_only: true
+  note: "I graduated from Yonsei University with an M.S. in Computer Science and Engineering."
+
+- date: 2025-11-04 00:00:00 +0000
+  end_date: 2025-11-08
+  note: "I attended [MobiCom 2025](https://www.sigmobile.org/mobicom/2025/) in Hong Kong and gave an oral presentation on our paper [Vega](/publication/2025-vega-mobicom)."
+  photos:
+    - file: 2025-mobicom/vega-talk.webp
+      alt: "Gunjoong Kim speaking at the lectern in front of the MobiCom 2025 screen."
+      caption: "Presenting Vega at MobiCom 2025 in Hong Kong."
+
+- date: 2025-06-01 00:00:00 +0000
+  month_only: true
+  note: "Our paper [ARIA](/publication/2025-aria-mobisys) received the **Best Paper Award** at ACM MobiSys 2025."
+
+- date: 2024-03-01 00:00:00 +0000
+  month_only: true
+  note: "I started my master’s program in Computer Science and Engineering at Yonsei University."

@@ -1,28 +1,63 @@
 {% assign paper = include.paper %}
 {% assign doi = paper.doi | strip | downcase %}
-<div class="pub-item">
-  {% unless page.collection == 'publications' %}
-    <p class="pub-title">
-      {% if paper.pub_type %}
-        <span class="pub-type pub-type--{{ paper.pub_type | downcase }}">{{ paper.pub_type }}</span>
+{% assign published = false %}
+{% if doi != "" and doi != "to appear" %}{% assign published = true %}{% endif %}
+{% assign venue = paper.venue | split: '(' | last | remove: ')' %}
+<article class="pub-item"{% if include.show_type %} data-type="{{ paper.pub_type | slugify }}"{% endif %}>
+  <div class="paper-info">
+    <div class="venue">
+      <span>{{ paper.conference | default: venue }} {{ paper.date | date: '%Y' }}</span>
+      {% if include.show_type %}<span>{{ paper.pub_type | escape }}</span>{% endif %}
+      {% if doi == "to appear" %}<span>To appear</span>{% endif %}
+      {% if paper.invited_highlight and include.compact != true %}
+        <strong>Invited Research Highlight · {{ paper.invited_highlight | escape }}</strong>
       {% endif %}
-      {{ paper.title | escape_once }}
-      {% if paper.award %}<span class="pub-award">🏆 <b><i>{{ paper.award }}</i></b></span>{% endif %}
-    </p>
-  {% endunless %}
-  <p class="pub-authors">{{ paper.authors }}</p>
-  <p class="pub-venue"><i>{{ paper.venue }}</i>, {{ paper.date | date: "%Y" }}</p>
-  <p class="pub-links">
-    {% if doi == "to appear" %}
-      [To appear]
-    {% elsif doi != "" %}
-      [<a href="{{ paper.doi | strip | escape }}" target="_blank" rel="noopener">Paper</a>]
+      {% if paper.award %}<strong>{{ paper.award }}</strong>{% endif %}
+    </div>
+    {% unless include.detail %}
+      <h3><a href="{{ paper.url | relative_url }}">{{ paper.title | escape_once }}</a></h3>
+    {% endunless %}
+    <p class="authors">{{ paper.authors | remove: " (*Co-first authors)" }}</p>
+    {% if include.detail %}
+      <p><i>{{ paper.venue }}</i></p>
+      {% if paper.authors contains '*' %}<small>* Co-first authors</small>{% endif %}
     {% endif %}
-    {% if paper.paperurl %}[<a href="{{ paper.paperurl }}">PDF</a>]{% endif %}
-    {% if paper.videourl %}[<a href="{{ paper.videourl }}">Video</a>]{% endif %}
-    {% if paper.slidesurl %}[<a href="{{ paper.slidesurl }}">Slides</a>]{% endif %}
-  </p>
-  <div class="pub-tags">
-    {% for tag in paper.tags %}<span class="pub-tag">{{ tag }}</span> {% endfor %}
+    {% assign topics = site.data.publication_tags.projects[paper.project] %}
+    {% if topics and include.compact != true %}
+      <ul class="pub-tags" aria-label="Research topics">
+        {% for category in site.data.publication_tags.categories %}
+          {% if topics[category] %}
+            <li title="{{ category }}"><span class="tag-category">{{ category }}: </span>{{ topics[category] | escape }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <div class="paper-links">
+      {% if published %}<a href="{{ paper.doi | strip | escape }}">Paper &nearr;</a>{% endif %}
+      {% if paper.paperurl %}<a href="{{ paper.paperurl }}">PDF</a>{% endif %}
+      {% if paper.videourl %}<a href="{{ paper.videourl }}">Video</a>{% endif %}
+      {% if paper.slidesurl %}<a href="{{ paper.slidesurl }}">Slides</a>{% endif %}
+      {% if published and paper.scholar_id and include.compact != true %}
+        {% assign scholar = site.data.scholar %}
+        {% assign citation = scholar.papers[paper.scholar_id] %}
+        {% if citation.count and citation.cites %}
+          <a href="https://scholar.google.com/scholar?hl=en&amp;cites={{ citation.cites }}" aria-label="Cited by {{ citation.count }} on Google Scholar">Cited by {{ citation.count }} &nearr;</a>
+        {% else %}
+          <a href="https://scholar.google.com/citations?view_op=view_citation&amp;user={{ scholar.profile }}&amp;citation_for_view={{ scholar.profile }}:{{ paper.scholar_id }}">Google Scholar &nearr;</a>
+        {% endif %}
+      {% endif %}
+    </div>
+    {% if published and paper.abstract and include.compact != true %}
+      <details class="paper-abstract">
+        <summary>Abstract</summary>
+        <p>{{ paper.abstract | escape }}</p>
+      </details>
+    {% endif %}
   </div>
-</div>
+  {% if paper.figure and include.show_figure %}
+    {% assign image = paper.figure | prepend: '/images/papers/' | relative_url %}
+    <a href="{{ image }}" class="paper-figure" aria-label="Enlarge figure from {{ paper.title | escape }}">
+      <img src="{{ image }}" alt="{{ paper.figure_alt }}">
+    </a>
+  {% endif %}
+</article>

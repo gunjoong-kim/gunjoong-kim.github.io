@@ -9,11 +9,5 @@ venue: "ACM/IEEE International Conference on Embedded Artificial Intelligence an
 pub_type: "Conference"
 authors: "<b>Gunjoong Kim</b>*, Hyejin Park*, Seonghoon Park, Jeho Lee, Hojung Cha (*Co-first authors)"
 doi: "To appear"
-tags:
-  - Mobile Systems
-  - Immersive Computing
-  - 3D Gaussian Splatting
-  - Telepresence
-  - Heterogeneous Processors
-  - Semantic Communication
+project: marionette
 ---

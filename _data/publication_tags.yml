@@ -1,0 +1,26 @@
+categories: [System, Application, Workload, Hardware]
+
+projects:
+  aria:
+    System: On-device AI Systems
+    Application: Augmented Reality
+    Workload: Vision Transformers
+    Hardware: Heterogeneous Processors
+  vega:
+    System: Immersive Computing Systems
+    Application: Volumetric Video Streaming
+    Workload: 3D Gaussian Splatting
+    Hardware: Heterogeneous Processors
+  vinpu:
+    System: On-device AI Systems
+    Workload: Vision Transformers
+    Hardware: NPU
+  lens:
+    System: Sensing Systems
+    Application: AR-guided Sensor Deployment
+    Workload: NeRF
+  marionette:
+    System: Immersive Computing Systems
+    Application: 3D Telepresence
+    Workload: 3D Gaussian Splatting
+    Hardware: Heterogeneous Processors

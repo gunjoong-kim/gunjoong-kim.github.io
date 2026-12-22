@@ -1,0 +1,42 @@
+---
+layout: default
+---
+{% assign author = site.author %}
+{% assign intro = content | split: '<!-- interests -->' %}
+<main id="main">
+  <header class="profile">
+    <h1 class="author__name">{{ author.name }}</h1>
+    <img src="{{ author.avatar | prepend: '/images/' | relative_url }}" alt="{{ author.name }}" width="158" height="203">
+    <div class="bio">{{ intro[0] }}</div>
+    <nav class="contacts" aria-label="Contact and profiles">
+      <a href="mailto:{{ author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
+      <a href="{{ author.googlescholar | escape }}"><i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar</a>
+      <a href="https://github.com/{{ author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ author.linkedin }}"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+      <a href="{{ '/files/cv_gunjoong.pdf' | relative_url }}"><i class="fas fa-file-pdf" aria-hidden="true"></i> CV<span class="format"> (PDF)</span></a>
+    </nav>
+  </header>
+
+  <section class="interests">{{ intro[1] }}</section>
+
+  <section class="updates">
+    <h2>News</h2>
+    {% for item in site.data.news %}
+      {% if forloop.index == 4 %}<details><summary>Earlier news</summary>{% endif %}
+      <p><span class="news-date">{{ item[0] }}</span><span><strong>{{ item[1] }}</strong> {{ item[2] }}</span></p>
+      {% if forloop.last and forloop.index >= 4 %}</details>{% endif %}
+    {% endfor %}
+  </section>
+
+  <section>
+    <div class="papers-heading">
+      <h2>Selected Publications</h2>
+      <a href="{{ '/publications/' | relative_url }}">View all &rarr;</a>
+    </div>
+    {% assign papers = site.publications | where_exp: 'paper', 'paper.selected' | sort: 'selected' %}
+    {% for paper in papers %}
+      {% include publication.html paper=paper show_figure=true %}
+    {% endfor %}
+    <small>* Co-first authors</small>
+  </section>
+</main>
