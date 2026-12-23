@@ -2,6 +2,7 @@
 {% assign doi = paper.doi | strip | downcase %}
 {% assign published = false %}
 {% if doi != "" and doi != "to appear" %}{% assign published = true %}{% endif %}
+{% assign stats = paper.acceptance %}
 {% assign venue = paper.venue | split: '(' | last | remove: ')' %}
 <article class="pub-item"{% if include.show_type %} id="{{ paper.slug }}" data-type="{{ paper.pub_type | slugify }}"{% endif %}>
   <div class="paper-info">
@@ -12,7 +13,37 @@
       {% if paper.invited_highlight and include.compact != true %}
         <strong>Invited Research Highlight · {{ paper.invited_highlight | escape }}</strong>
       {% endif %}
-      {% if paper.award %}<strong>{{ paper.award }}</strong>{% endif %}
+      {% if paper.award %}
+        <strong>{{ paper.award }}{% if stats.award_count and include.compact != true %} ({{ stats.award_count }}/{{ stats.submissions }}){% endif %}</strong>
+      {% endif %}
+      {% if stats and include.compact != true %}
+        {% assign accepted = stats.accepted | default: 0 %}
+        {% assign submitted = stats.submissions | default: 0 %}
+        {% for cycle in stats.rounds %}
+          {% assign accepted = accepted | plus: cycle.accepted %}
+          {% assign submitted = submitted | plus: cycle.submissions %}
+        {% endfor %}
+        {% assign rate = accepted | times: 100.0 | divided_by: submitted | round: 1 %}
+        <details class="acceptance">
+          <summary><span>Acceptance rate</span><span>{{ rate }}%</span></summary>
+          {% if stats.rounds %}
+            <table aria-label="Acceptance rates by submission round">
+              <tbody>
+                {% for cycle in stats.rounds %}
+                  <tr>
+                    <th scope="row">{{ cycle.name }}{% if cycle.this_paper %} <span class="paper-check" role="img" aria-label="This paper" title="This paper">✓</span>{% endif %}</th>
+                    <td>{{ cycle.accepted | times: 100.0 | divided_by: cycle.submissions | round: 1 }}%</td>
+                    <td>{{ cycle.accepted }}/{{ cycle.submissions }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+              <tfoot><tr><th scope="row">Overall</th><td>{{ rate }}%</td><td>{{ accepted }}/{{ submitted }}</td></tr></tfoot>
+            </table>
+          {% else %}
+            <div>{% if stats.round %}{{ stats.round }} · {% endif %}{{ accepted }}/{{ submitted }}{% unless stats.round %} accepted{% endunless %}</div>
+          {% endif %}
+        </details>
+      {% endif %}
     </div>
     <h3>
       {% if include.show_type %}

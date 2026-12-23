@@ -10,6 +10,11 @@ figure_alt: viNPU dataflow optimization and mixed-precision assignment pipeline
 date: 2026-04-26
 venue: "European Conference on Computer Systems (EuroSys)"
 pub_type: "Conference"
+# https://eurosys26-spring.hotcrp.com/ (79/404) and https://eurosys26-fall.hotcrp.com/ (59/319)
+acceptance:
+  rounds:
+    - { name: Spring, accepted: 79, submissions: 404 }
+    - { name: Fall, accepted: 59, submissions: 319, this_paper: true }
 authors: "Jeho Lee, <b>Gunjoong Kim</b>, Chanyoung Jung, Jaehee Kim, Seonghoon Park, Hojung Cha"
 doi: "https://dl.acm.org/doi/10.1145/3767295.3803619"
 scholar_id: "UeHWp8X0CEIC"

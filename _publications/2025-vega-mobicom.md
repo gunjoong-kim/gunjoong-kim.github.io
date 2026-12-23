@@ -9,6 +9,11 @@ figure_alt: Vega server encoding and view-adaptive rendering on a mobile device
 date: 2025-11-21
 venue: "ACM Annual International Conference on Mobile Computing and Networking (MobiCom)"
 pub_type: "Conference"
+# https://openaccept.org/c/net/mobicom/2025/
+acceptance:
+  rounds:
+    - { name: Summer, accepted: 41, submissions: 240 }
+    - { name: Winter, accepted: 36, submissions: 348, this_paper: true }
 authors: "<b>Gunjoong Kim</b>*, Seonghoon Park*, Jeho Lee, Chanyoung Jung, Hyungchul Jun, Hojung Cha (*Co-first authors)"
 doi: "https://dl.acm.org/doi/10.1145/3680207.3765267"
 scholar_id: "Tyk-4Ss8FVUC"

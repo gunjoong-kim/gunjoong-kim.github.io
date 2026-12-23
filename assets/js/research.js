@@ -44,7 +44,7 @@ function arrangePaperExtras() {
   for (const paper of document.querySelectorAll('.pub-item')) {
     const info = paper.querySelector('.paper-info');
     if (smallScreen.matches) {
-      for (const node of paper.querySelectorAll('.pub-tags, .paper-figure')) {
+      for (const node of paper.querySelectorAll(':scope > .paper-info > .pub-tags, :scope > .paper-figure')) {
         const details = document.createElement('details');
         details.className = 'paper-extra';
         const summary = document.createElement('summary');

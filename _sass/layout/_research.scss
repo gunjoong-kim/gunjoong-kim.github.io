@@ -169,7 +169,7 @@ main > section:not(.page__share), .archive > h2 {
   gap: 2px 14px;
   font-size: 14px;
   color: var(--muted);
-  span:first-child {
+  > span:first-child {
     color: var(--blue);
     font-size: 15px;
     font-weight: 600;
@@ -177,6 +177,34 @@ main > section:not(.page__share), .archive > h2 {
     font-variant-numeric: tabular-nums;
   }
   strong { color: var(--award); }
+  .acceptance {
+    margin-left: auto;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    summary { list-style: none; position: relative; padding-right: 15px; width: fit-content; }
+    summary::-webkit-details-marker { display: none; }
+    span { white-space: nowrap; }
+    span + span::before { content: "·"; margin: 0 5px; }
+    summary::after {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      position: absolute;
+      right: 2px;
+      top: 6px;
+      border: solid currentColor;
+      border-width: 0 1px 1px 0;
+      transform: rotate(45deg);
+    }
+    &[open] summary::after { transform: rotate(225deg); top: 9px; }
+    div { margin-top: 4px; text-align: right; }
+    table { margin-top: 6px; border-collapse: collapse; font-size: inherit; }
+    th { text-align: left; font-weight: normal; }
+    .paper-check { color: var(--blue); font-family: sans-serif; font-weight: bold; }
+    td { text-align: right; padding-left: 16px; }
+    tfoot { color: var(--ink); border-top: 1px solid var(--line); }
+  }
 }
 .paper-info { display: flow-root; min-width: 0; flex: 1; }
 .paper-links {
@@ -305,17 +333,22 @@ dialog {
       color: var(--ink);
     }
   }
+  .venue .acceptance {
+    flex-basis: 100%;
+    margin-left: 0;
+    div { text-align: left; }
+  }
   .pub-item:has(.paper-extra) {
     .venue { gap: 4px 10px; font-size: 13px; }
-    .venue span:first-child { font-size: 14px; }
+    .venue > span:first-child { font-size: 14px; }
     h3 { margin: 7px 0; line-height: 1.35; }
     .authors { font-size: 14px; }
     .paper-info { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: baseline; }
-    .venue, h3, .authors, details[open] { flex-basis: 100%; }
+    .venue, h3, .authors, .paper-info > details[open] { flex-basis: 100%; }
     .paper-links { display: contents; }
-    .paper-links a, summary { font-size: 14px; }
-    details { padding-top: 8px; }
-    summary { display: inline-block; color: var(--blue); }
+    .paper-links a, .paper-info > details summary { font-size: 14px; }
+    .paper-info > details { padding-top: 8px; }
+    .paper-info > details summary { display: inline-block; color: var(--blue); }
     summary::-webkit-details-marker { display: none; }
     .paper-extra summary::after { content: " +"; }
     .paper-extra[open] summary::after { content: " −"; }
@@ -328,6 +361,9 @@ dialog {
     list-style: disc;
     li:not(:last-child)::after { content: none; }
   }
+}
+@media (max-width: 360px) {
+  .venue .acceptance summary { font-size: 12px; letter-spacing: -.1px; }
 }
 @media (max-width: 460px) {
   .site-header nav .brand { display: none; }
@@ -386,7 +422,7 @@ dialog {
     .pub-item, .pub-item > div { display: block; }
     .pub-item h3 { margin: 0; font-size: 10pt; }
     .venue { float: right; margin-left: 8pt; font-size: 8pt; gap: 4pt; }
-    .venue span:first-child { font-size: 9pt; }
+    .venue > span:first-child { font-size: 9pt; }
     .authors, small { font-size: 9pt; line-height: 1.25; }
   }
 }

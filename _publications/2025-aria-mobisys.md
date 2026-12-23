@@ -9,6 +9,11 @@ figure_alt: ARIA parallel execution across a mobile GPU, NPU and CPU
 date: 2025-09-25
 venue: "ACM Annual International Conference on Mobile Systems, Applications, and Services (MobiSys)"
 pub_type: "Conference"
+# https://mobisys25.hotcrp.com/ and https://www.sigmobile.org/mobisys/2025/accepted_papers/
+acceptance:
+  accepted: 42
+  submissions: 233
+  award_count: 2
 authors: "Chanyoung Jung*, Jeho Lee*, <b>Gunjoong Kim</b>, Jiwon Kim, Seonghoon Park, Hojung Cha (*Co-first authors)"
 award: "Best Paper Award"
 doi: "https://dl.acm.org/doi/10.1145/3711875.3729161"
