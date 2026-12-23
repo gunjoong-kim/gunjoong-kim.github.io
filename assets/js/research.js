@@ -38,10 +38,50 @@ if (figures.length && window.HTMLDialogElement) {
   }
 }
 
+// Keep a single copy of each figure and topic list across screen sizes.
+const smallScreen = matchMedia('(max-width: 720px)');
+function arrangePaperExtras() {
+  for (const paper of document.querySelectorAll('.pub-item')) {
+    const info = paper.querySelector('.paper-info');
+    if (smallScreen.matches) {
+      for (const node of paper.querySelectorAll('.pub-tags, .paper-figure')) {
+        const details = document.createElement('details');
+        details.className = 'paper-extra';
+        const summary = document.createElement('summary');
+        summary.textContent = node.matches('.pub-tags') ? 'Topics' : 'Figure';
+        details.append(summary, node);
+        info.append(details);
+      }
+    } else {
+      for (const details of info.querySelectorAll('.paper-extra')) {
+        const node = details.lastElementChild;
+        if (node.matches('.pub-tags')) info.querySelector('.paper-links').before(node);
+        else paper.append(node);
+        details.remove();
+      }
+    }
+  }
+}
+arrangePaperExtras();
+smallScreen.addEventListener('change', arrangePaperExtras);
+
 // Preserve existing #year-2026 links and allow #year-2026&type-magazine.
 const filters = [...document.querySelectorAll('.paper-index [data-filter]')];
 if (filters.length) {
   const groups = document.querySelectorAll('.year[data-year]');
+  const selects = [...document.querySelectorAll('.paper-index')].map(nav => {
+    const links = [...nav.querySelectorAll('[data-filter]')];
+    const label = nav.querySelector('span').textContent;
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', label);
+    for (const link of links) {
+      const value = link.dataset.value || '';
+      select.add(new Option(value ? link.textContent : 'All ' + label.toLowerCase() + 's', value));
+    }
+    select.onchange = () => { location.hash = links[select.selectedIndex].hash; };
+    nav.append(select);
+    return { select, key: links[0].dataset.filter };
+  });
   function filterPublications() {
     const parts = location.hash.slice(1).split('&');
     const selected = { year: '', type: '' };
@@ -56,6 +96,7 @@ if (filters.length) {
       const hash = [next.year && 'year-' + next.year, next.type && 'type-' + next.type];
       link.hash = hash.filter(Boolean).join('&') || 'all';
     }
+    for (const { select, key } of selects) select.value = selected[key];
     let hasResults = false;
     for (const group of groups) {
       for (const paper of group.querySelectorAll('.pub-item')) {
