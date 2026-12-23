@@ -6,7 +6,6 @@ selected: 1
 conference: MobiCom
 figure: vega-fig5.png
 figure_alt: Vega server encoding and view-adaptive rendering on a mobile device
-permalink: /publication/2025-vega-mobicom
 date: 2025-11-21
 venue: "ACM Annual International Conference on Mobile Computing and Networking (MobiCom)"
 pub_type: "Conference"

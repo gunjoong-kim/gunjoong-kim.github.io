@@ -11,6 +11,7 @@ Run `JEKYLL_ENV=production bundle exec jekyll build` to check the generated file
 - Jekyll generates `/sitemap.xml`. The smaller `/sitemap.txt` lists the homepage and main navigation links for Search Console testing.
 
 ## Publication metadata
+Use stable filenames for papers. Each filename without the extension becomes an anchor on `/publications/`. Legacy `/publication/` URLs redirect to that entry and are excluded from the sitemap.
 
 Add a published article's DOI URL and its plain-text `abstract` to the publication front matter. The expandable abstract is omitted for `To appear` and compact CV entries.
 

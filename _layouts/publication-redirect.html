@@ -1,0 +1,14 @@
+---
+layout: null
+---
+{% assign target = '/publications/' | relative_url | append: '#' | append: page.slug %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Publications</title>
+  <link rel="canonical" href="{{ '/publications/' | absolute_url }}">
+  <meta http-equiv="refresh" content="0; url={{ target }}">
+</head>
+<body><a href="{{ target }}">{{ page.title | escape_once }}</a></body>
+</html>

@@ -32,7 +32,7 @@ description: "Gunjoong Kim’s research log, including publications, conferences
               I attended <a href="{{ entry.url | escape }}">{{ entry.event }}</a> in {{ entry.city }}.
             {% elsif entry.collection == 'publications' %}
               {% assign name = entry.title | split: ':' | first %}
-              <a href="{{ entry.url | relative_url }}" title="{{ entry.title | escape }}">{{ name }}</a> was published online in {% if entry.conference %}the proceedings of {{ entry.conference }} {{ year.name }}{% else %}<i>{{ entry.venue }}</i>{% endif %}.
+              <a href="{{ '/publications/' | relative_url }}#{{ entry.slug }}" title="{{ entry.title | escape }}">{{ name }}</a> was published online in {% if entry.conference %}the proceedings of {{ entry.conference }} {{ year.name }}{% else %}<i>{{ entry.venue }}</i>{% endif %}.
             {% else %}
               {{ entry.note | markdownify }}
             {% endif %}

@@ -43,7 +43,7 @@ redirect_from:
 
 ## Honors and Awards
 
-**Best Paper Award**, ACM MobiSys 2025 · [ARIA]({{ '/publication/2025-aria-mobisys' | relative_url }})
+**Best Paper Award**, ACM MobiSys 2025 · [ARIA]({{ '/publications/#2025-aria-mobisys' | relative_url }})
 
 ## Publications
 

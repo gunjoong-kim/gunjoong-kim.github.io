@@ -2,13 +2,7 @@
 layout: default
 ---
 <main id="main" class="detail">
-  {% if page.collection == 'publications' %}
-    <a href="{{ '/publications/' | relative_url }}">&larr; Publications</a>
-  {% endif %}
   <h1>{{ page.title | escape_once }}</h1>
-  {% if page.collection == 'publications' %}
-    {% include publication.html paper=page detail=true %}
-  {% endif %}
   {{ content }}
   {% if page.share %}{% include social-share.html %}{% endif %}
   {% include post_pagination.html %}

@@ -2,7 +2,6 @@
 title: "3DGS on Your Phone: Towards Fully Immersive Mobile Volumetric Video Streaming"
 collection: publications
 category: Article
-permalink: /publication/2026-3dgs_on_your_phone-getmobile
 date: 2026-04-23
 venue: "ACM GetMobile"
 pub_type: "Magazine"

@@ -2,7 +2,6 @@
 title: "Lens: Mobile AR-Guided Light-Aware Energy-Harvesting Sensor Deployment with NeRF"
 collection: publications
 category: conferences
-permalink: /publication/2027-lens-percom
 date: 2027-03-08
 last_modified_at: 2026-12-22
 venue: "IEEE International Conference on Pervasive Computing and Communications (PerCom)"

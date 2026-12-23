@@ -255,11 +255,9 @@ dialog {
   &::backdrop { background: rgba(8, 18, 30, .75); }
 }
 
-.detail {
-  h1 { margin-top: 16px; font-size: 27px; }
-  .pub-item { display: block; }
-  .pub-item p { margin-top: 12px; }
-}
+.detail h1 { margin-top: 16px; font-size: 27px; }
+.year .pub-item { scroll-margin-top: 16px; }
+.year .pub-item:target h3 { color: var(--blue); }
 .page__share, .pagination { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
 .page__share { border-top: 1px solid var(--line); padding-top: 18px; }
 .page__share h4 { margin: 0; }

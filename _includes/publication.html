@@ -3,7 +3,7 @@
 {% assign published = false %}
 {% if doi != "" and doi != "to appear" %}{% assign published = true %}{% endif %}
 {% assign venue = paper.venue | split: '(' | last | remove: ')' %}
-<article class="pub-item"{% if include.show_type %} data-type="{{ paper.pub_type | slugify }}"{% endif %}>
+<article class="pub-item"{% if include.show_type %} id="{{ paper.slug }}" data-type="{{ paper.pub_type | slugify }}"{% endif %}>
   <div class="paper-info">
     <div class="venue">
       <span>{{ paper.conference | default: venue }} {{ paper.date | date: '%Y' }}</span>
@@ -14,14 +14,14 @@
       {% endif %}
       {% if paper.award %}<strong>{{ paper.award }}</strong>{% endif %}
     </div>
-    {% unless include.detail %}
-      <h3><a href="{{ paper.url | relative_url }}">{{ paper.title | escape_once }}</a></h3>
-    {% endunless %}
+    <h3>
+      {% if include.show_type %}
+        {{ paper.title | escape_once }}
+      {% else %}
+        <a href="{{ '/publications/' | relative_url }}#{{ paper.slug }}">{{ paper.title | escape_once }}</a>
+      {% endif %}
+    </h3>
     <p class="authors">{{ paper.authors | remove: " (*Co-first authors)" }}</p>
-    {% if include.detail %}
-      <p><i>{{ paper.venue }}</i></p>
-      {% if paper.authors contains '*' %}<small>* Co-first authors</small>{% endif %}
-    {% endif %}
     {% assign topics = site.data.publication_tags.projects[paper.project] %}
     {% if topics and include.compact != true %}
       <ul class="pub-tags" aria-label="Research topics">

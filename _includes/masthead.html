@@ -3,7 +3,7 @@
     <a class="brand" href="{{ '/' | relative_url }}">{{ site.name }}</a>
     <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
     {% for link in site.data.navigation.main %}
-      <a href="{{ link.url | relative_url }}"{% if page.url == link.url or link.url == '/publications/' and page.collection == 'publications' %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
     {% endfor %}
     <button type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
       <i class="fas fa-moon" aria-hidden="true"></i>

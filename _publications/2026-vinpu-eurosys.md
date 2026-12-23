@@ -7,11 +7,10 @@ selected: 3
 # Figure source: https://lovelyzzkei.github.io/assets/img/publication_preview/eurosys26_vinpu.png
 figure: vinpu.png
 figure_alt: viNPU dataflow optimization and mixed-precision assignment pipeline
-permalink: /publication/2026-vinpu-eurosys
 date: 2026-04-26
 venue: "European Conference on Computer Systems (EuroSys)"
 pub_type: "Conference"
-authors: "Jeho Lee, <b>Gunjoong Kim</b>, Chanyoung Jung, Jaehee Kim, Seonghoo Park, Hojung Cha"
+authors: "Jeho Lee, <b>Gunjoong Kim</b>, Chanyoung Jung, Jaehee Kim, Seonghoon Park, Hojung Cha"
 doi: "https://dl.acm.org/doi/10.1145/3767295.3803619"
 scholar_id: "UeHWp8X0CEIC"
 # Abstract from openalex DOI metadata

@@ -90,7 +90,7 @@ future: true
 collections:
   publications:
     output: true
-    permalink: /:collection/:path/
+    permalink: /publication/:path
 
 defaults:
   - scope:
@@ -103,9 +103,8 @@ defaults:
       path: ""
       type: publications
     values:
-      layout: single
-      author_profile: true
-      share: true
+      layout: publication-redirect
+      sitemap: false
 
 # Sass/SCSS
 sass:
